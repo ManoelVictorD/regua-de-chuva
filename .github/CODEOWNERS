@@ -1,0 +1,18 @@
+# CODEOWNERS - regua-de-chuva (baseline A70).
+# Configuração de agente/IDE é código executável: pastas de agente
+# têm dono explícito para qualquer mudança passar por revisão.
+# Os workflows são superfície de segurança (baseline A34): qualquer
+# mudança em .github/workflows/ passa pelo dono do repositório.
+* @ManoelVictorD
+/.github/workflows/ @ManoelVictorD
+/.github/CODEOWNERS @ManoelVictorD
+/.github/dependabot.yml @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/firmware/ @ManoelVictorD
+/simulator/ @ManoelVictorD
+/web/ @ManoelVictorD
+/SECURITY.md @ManoelVictorD
+/THREAT-MODEL.md @ManoelVictorD

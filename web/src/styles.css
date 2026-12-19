@@ -1,0 +1,113 @@
+/* Régua de Chuva: identidade de régua de obra e rio.
+   Fundo claro de água rasa, azul rio, amarelo de régua graduada e
+   vermelho de perigo. Tokens versionados (docs/DESIGN.md). */
+:root {
+  --fundo: #e8f1f2;
+  --cartao: #ffffff;
+  --rio: #0f5e6b;
+  --rio-escuro: #0a3f48;
+  --rio-suave: #d3e6e9;
+  --regua: #e8b10e;
+  --regua-texto: #6b4e00;
+  --perigo: #b3261e;
+  --perigo-fundo: #fbe9e7;
+  --ok: #146c43;
+  --linha: #b9d2d6;
+  --fonte: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --fonte-num: "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --raio: 14px;
+  --sombra: 0 8px 24px rgb(15 94 107 / 16%);
+  --espaco: 1rem;
+}
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body {
+  margin: 0; background: var(--fundo); color: var(--rio-escuro);
+  font-family: var(--fonte); font-size: 16px; line-height: 1.5;
+}
+button, input { font: inherit; }
+button { min-height: 44px; cursor: pointer; }
+button:focus-visible, input:focus-visible, a:focus-visible,
+[tabindex]:focus-visible { outline: 3px solid var(--perigo); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.topo {
+  background: linear-gradient(165deg, var(--rio-escuro), var(--rio));
+  color: #ffffff; padding: 1.6rem 1.25rem 2.2rem;
+  border-bottom: 10px solid var(--regua);
+}
+.topo-interno { max-width: 1180px; margin: 0 auto; display: flex; gap: 1.2rem; align-items: center; }
+.marca-regua {
+  flex: none; width: 54px; height: 96px; border-radius: 6px;
+  background:
+    repeating-linear-gradient(to bottom, var(--rio-escuro) 0 2px, transparent 2px 12px),
+    linear-gradient(90deg, var(--regua) 0 70%, #f5cd4d 70%);
+  background-size: 22px 100%, 100% 100%; background-repeat: no-repeat;
+  border: 2px solid var(--rio-escuro);
+}
+h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+.topo p { margin: 0.3rem 0 0; max-width: 46rem; color: var(--rio-suave); }
+main { max-width: 1180px; margin: -1.2rem auto 3rem; padding: 0 1.25rem; }
+.grade { display: grid; grid-template-columns: 320px 1fr; gap: var(--espaco); align-items: start; }
+.cartao {
+  background: var(--cartao); border: 1px solid var(--linha);
+  border-radius: var(--raio); box-shadow: var(--sombra); padding: 1.1rem;
+}
+.cartao h2 { margin: 0 0 0.6rem; font-size: 1.05rem; }
+.medidor { text-align: center; }
+.medidor svg { width: min(230px, 80%); height: auto; }
+.nivel-grande { font-family: var(--fonte-num); font-size: 2.4rem; font-weight: 700; line-height: 1.1; }
+.nivel-rotulo { color: var(--rio); margin: 0; }
+.selo {
+  display: inline-block; padding: 0.25rem 0.8rem; border-radius: 999px;
+  font-weight: 700; margin-top: 0.5rem; background: var(--rio-suave); color: var(--rio-escuro);
+}
+.selo.atencao { background: #fdf0c2; color: var(--regua-texto); }
+.selo.perigo, .selo.sem-leitura { background: var(--perigo-fundo); color: var(--perigo); }
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin-top: 1rem; }
+.numero { background: var(--fundo); border-radius: 12px; padding: 0.6rem; text-align: center; }
+.numero strong { display: block; font-family: var(--fonte-num); font-size: 1.1rem; }
+.numero span { font-size: 0.82rem; color: var(--rio); }
+.cenarios { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+.cenarios button {
+  border: 2px solid var(--rio); background: transparent; color: var(--rio-escuro);
+  border-radius: 999px; padding: 0.35rem 0.95rem; font-weight: 600;
+}
+.cenarios button[aria-pressed="true"] { background: var(--rio); color: #ffffff; }
+.cenarios button:hover { background: var(--rio-suave); }
+.cenarios button[aria-pressed="true"]:hover { background: var(--rio); }
+.descricao { color: var(--rio); margin: 0 0 0.6rem; }
+svg.grafico { width: 100%; height: auto; display: block; }
+.controles { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.8rem; }
+.controles label { display: block; font-weight: 600; }
+.controles input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--rio); }
+.controles input[type="text"] {
+  width: 100%; min-height: 44px; border: 1px solid var(--linha);
+  border-radius: 10px; padding: 0.4rem 0.7rem; background: #ffffff; color: var(--rio-escuro);
+}
+.acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.acoes button {
+  border: none; border-radius: 10px; padding: 0.5rem 1rem; font-weight: 700;
+  background: var(--rio-escuro); color: #ffffff;
+}
+.acoes button:hover { background: var(--rio); }
+.acoes button:disabled { opacity: 0.45; cursor: not-allowed; }
+.feedback { min-height: 1.5em; color: var(--ok); font-weight: 600; }
+.feedback.erro { color: var(--perigo); }
+.secoes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco); margin-top: var(--espaco); }
+#registro { white-space: pre-wrap; font-family: var(--fonte-num); font-size: 0.86rem;
+  max-height: 340px; overflow: auto; margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--linha); }
+ol.passos { margin: 0; padding-left: 1.3rem; }
+ol.passos li { margin-bottom: 0.45rem; }
+.aviso { background: var(--perigo-fundo); border-left: 6px solid var(--perigo);
+  border-radius: 10px; padding: 0.7rem 1rem; margin-top: var(--espaco); }
+footer { max-width: 1180px; margin: 0 auto 2.5rem; padding: 0 1.25rem; color: var(--rio); }
+.estado-carregando { padding: 3rem 1rem; text-align: center; }
+.skeleton { margin: 0 auto 1rem; border-radius: var(--raio); background: var(--rio-suave); }
+.skeleton-medidor { width: 230px; height: 300px; }
+@media (max-width: 900px) {
+  .grade, .secoes { grid-template-columns: 1fr; }
+  .controles { grid-template-columns: 1fr; }
+  .topo-interno { flex-direction: column; text-align: center; }
+}

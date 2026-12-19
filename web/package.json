@@ -1,0 +1,35 @@
+{
+  "description": "Painel web e simulador da régua de chuva (Vite e TypeScript, zero dependências de runtime, zero requisições externas).",
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^22.10.2",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.1",
+    "globals": "^16.5.0",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.55.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^6.4.6"
+  },
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "name": "regua-de-chuva-web",
+  "private": true,
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "console-check": "node scripts/console-check.mjs",
+    "quality-check": "node scripts/quality-check.mjs",
+    "dev": "vite",
+    "lint": "eslint .",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc -b --noEmit",
+    "visual-regression": "node scripts/visual-regression.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "axe-check": "node scripts/visual-regression.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

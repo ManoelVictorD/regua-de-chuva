@@ -1,0 +1,31 @@
+# Frescor dos dados datados (A87): preços de materiais e contexto do
+# contexto do alerta têm validade escrita no README; este vigia semanal falha quando
+# vence. Sem `uses:` - nada a fixar por SHA (A17); consta no
+# actions.lock com lista vazia.
+name: Frescor dados (preços e contexto)
+
+on:
+  schedule:
+    - cron: "41 9 * * 1"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frescor:
+    name: validade dos dados datados
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar README e script (raw, sem checkout)
+        run: |
+          base="https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}"
+          mkdir -p scripts
+          curl -fsSL "$base/README.md" -o README.md
+          curl -fsSL "$base/scripts/frescor-dados.py" -o scripts/frescor-dados.py
+      - name: Conferir validade
+        run: python3 scripts/frescor-dados.py

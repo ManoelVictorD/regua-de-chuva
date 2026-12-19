@@ -1,0 +1,31 @@
+# Frescor do firmware - o Dependabot nao cobre PlatformIO; este vigia
+# semanal compara os pins do platformio.ini com o registry oficial e
+# falha se houver versao mais nova (fechamento da quintupla 17/12).
+# Sem `uses:` - nada a fixar por SHA (A17); so GET publico, sem credencial.
+name: Frescor firmware (PlatformIO)
+
+on:
+  schedule:
+    - cron: "23 9 * * 1"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frescor:
+    name: pins PlatformIO x registry
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar platformio.ini e script (raw, sem checkout)
+        run: |
+          base="https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}"
+          mkdir -p firmware scripts
+          curl -fsSL "$base/firmware/platformio.ini" -o firmware/platformio.ini
+          curl -fsSL "$base/scripts/frescor-firmware.py" -o scripts/frescor-firmware.py
+      - name: Comparar pins com o registry
+        run: python3 scripts/frescor-firmware.py

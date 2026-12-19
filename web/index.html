@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Régua de Chuva: ESP32 com sensor de nível mede a água do córrego e da rua que alaga, classifica seguro, atenção e perigo com histerese e avisa antes de fechar a passagem. Simulador sem hardware, calibração guiada e lista de materiais." />
+    <meta name="theme-color" content="#0f5e6b" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e8f1f2'/%3E%3Crect x='11' y='2' width='10' height='28' fill='%23e8b10e'/%3E%3Cpath d='M11 8h6M11 14h6M11 20h6M11 26h6' stroke='%230a3f48' stroke-width='2'/%3E%3C/svg%3E" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <title>Régua de Chuva: nível do córrego e da rua antes de alagar</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Régua de Chuva">
+<meta property="og:description" content="Régua de Chuva: alerta local de nível de água com ESP32 e simulador sem hardware.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest" />
+</head>
+  <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div id="app" aria-busy="true"><main id="conteudo"><div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-medidor" aria-hidden="true"></div><p>Carregando a régua…</p></div></main></div>
+    <script type="module" src="/src/main.ts"></script>
+  <div class="sr-only" aria-live="polite" id="avisos"></div>
+</body>
+</html>
