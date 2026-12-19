@@ -2,7 +2,7 @@
   "description": "Simulador da régua de chuva: nível de córrego e rua, histerese, debounce, chuva acumulada e cenários de cheia (ESP32).",
   "devDependencies": {
     "@types/node": "^24.19.5",
-    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/coverage-v8": "5.1.2",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
   },
