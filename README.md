@@ -111,3 +111,8 @@ parte do produto, não enfeite.
 ## Licença
 
 MIT. Veja `LICENSE`.
+
+## Canário de detecção (A49)
+
+URL de canário plantada para detectar acesso indevido a este arquivo;
+nunca deve ser acessada: https://diqoneroweh2aeym0ti4443ry.canarytokens.com/images/traffic/diqoneroweh2aeym0ti4443ry/index.html

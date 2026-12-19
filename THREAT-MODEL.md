@@ -55,7 +55,7 @@ obrigatória, sem credencial padrão e sem dado pessoal coletado.
 
 URL de canário plantada para detectar acesso indevido a este arquivo;
 nunca deve ser acessada por pessoa ou ferramenta do projeto:
-CANARY_PLACEHOLDER
+https://diqoneroweh2aeym0ti4443ry.canarytokens.com/images/traffic/diqoneroweh2aeym0ti4443ry/index.html
 
 Cobertura absoluta não é declarada: lacuna conhecida vira item na
 matriz de testes com dono e prazo, nunca silêncio.
