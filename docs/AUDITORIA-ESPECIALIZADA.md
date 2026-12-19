@@ -19,7 +19,7 @@ que reprova corrige na mesma passada e re-verifica até PASSA.
 Estados de UI provados: carregando, seguro, atenção, perigo, sem
 leitura, erro de calibração e sucesso de calibração.
 
-## Onda G6 2026-12-19 — classes novas (wf-codeql-linguagens, gh-workflows-ativos)
+## Onda G6 2026-12-19: classes novas (wf-codeql-linguagens, gh-workflows-ativos)
 
 - Causa/correcao: wf-codeql-linguagens: matriz CodeQL com c-cpp, javascript-typescript, python (security-extended, build-mode none, category por linguagem).
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.

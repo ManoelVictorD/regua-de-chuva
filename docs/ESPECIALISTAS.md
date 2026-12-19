@@ -12,7 +12,7 @@ do primeiro commit. Departamento sem superfície é N/A justificado.
 | ESP-04 | Front-end | PASSA | textContent apenas, CSP fechada, console zero |
 | ESP-05 | Back-end e API | PASSA | interface LAN com token e webhook HMAC documentados e testados |
 | ESP-06 | Dados e BI | PASSA | cenários sintéticos declarados, contexto e preços datados com frescor executável |
-| ESP-07 | Mobile | N/A | sem app de loja; responsivo web e manifest provados |
+| ESP-07 | Mobile | PASSA | responsivo web, manifest e service worker provados; app de loja N/A por superfície inexistente |
 | ESP-08 | Desktop | N/A | sem app desktop empacotado |
 | ESP-09 | IoT e embarcado | PASSA | JSN-SR04T, mediana, histerese, debounce, watchdog, MQTT TLS; bancada descrita |
 | ESP-10 | Cloud, DevOps e SRE | PASSA | CI com PlatformIO e Unity, Pages, uptime, custo zero |

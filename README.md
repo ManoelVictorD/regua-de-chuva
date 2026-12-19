@@ -1,5 +1,7 @@
 # Régua de Chuva
 
+![Tela inicial em desktop, baseline visual versionada](web/tests/visual-baselines/desktop.png)
+
 Alerta local de nível de água para córrego e rua que alaga: um ESP32
 com sensor ultrassônico impermeável mede a água em centímetros,
 classifica **seguro**, **atenção** e **perigo** com histerese e
