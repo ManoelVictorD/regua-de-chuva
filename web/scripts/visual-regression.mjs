@@ -97,6 +97,10 @@ try {
     // e permite symlink/escrita por outro usuário local (CodeQL
     // js/insecure-temporary-file #8).
     writeFileSync(join(dirCapturas, `${nome}.png`), foto, { mode: 0o600 });
+    if (process.env.REGUA_CAPTURAS) {
+      mkdirSync(process.env.REGUA_CAPTURAS, { recursive: true });
+      writeFileSync(join(process.env.REGUA_CAPTURAS, `${nome}.png`), foto, { mode: 0o600 });
+    }
     const baselinePath = join(BASELINES, `${nome}.png`);
     if (ATUALIZAR || !existsSync(baselinePath)) {
       writeFileSync(baselinePath, foto);

@@ -349,7 +349,7 @@ jobs:
           curl -fsS -o /dev/null http://127.0.0.1:4173/
           node scripts/console-check.mjs --url http://127.0.0.1:4173/
           node scripts/quality-check.mjs --url http://127.0.0.1:4173/
-          node scripts/visual-regression.mjs --url http://127.0.0.1:4173/
+          REGUA_CAPTURAS=/tmp/regua-visual node scripts/visual-regression.mjs --url http://127.0.0.1:4173/
           node scripts/perf-budget.mjs
 
       - name: Screenshots dos 3 viewports (conferência humana)
