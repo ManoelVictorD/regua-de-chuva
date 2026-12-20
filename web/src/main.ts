@@ -167,6 +167,7 @@ function render() {
   const grade = el("div", "grade");
 
   const cartaoMedidor = el("section", "cartao medidor");
+  cartaoMedidor.id = "medidor";
   cartaoMedidor.append(el("h2", undefined, nomePonto));
   cartaoMedidor.append(regua(resumo, cfg));
   cartaoMedidor.append(el("p", "nivel-grande",
@@ -188,6 +189,7 @@ function render() {
   cartaoMedidor.append(numeros);
 
   const cartaoCenario = el("section", "cartao");
+  cartaoCenario.id = "simulador";
   cartaoCenario.append(el("h2", undefined, "Simulador de cheia (sem hardware)"));
   const botoes = el("div", "cenarios");
   for (const s of SCENARIOS) {
@@ -301,6 +303,7 @@ function render() {
     `de ${ALERTA_INMET.ufs}, ${ALERTA_INMET.faixaMmDia}, em 17/12/2026.`));
 
   const cartaoMontagem = el("section", "cartao");
+  cartaoMontagem.id = "montagem";
   cartaoMontagem.append(el("h2", undefined, "Montagem e calibração"));
   const passos = el("ol", "passos");
   for (const passo of [
@@ -345,3 +348,17 @@ function render() {
   app.append(topo, main, rodape);
 }
 render();
+// Atalho do app instalado (ESP-07/A125): a âncora do hash (#medidor,
+// #simulador, #montagem) rola até a seção depois da primeira pintura,
+// porque as seções nascem no JavaScript.
+if (window.location.hash.length > 1) {
+  document.getElementById(window.location.hash.slice(1))
+    ?.scrollIntoView({ block: "start" });
+}
+
+// Service worker do shell (ESP-07): o arquivo já era servido em
+// public/sw.js, mas nunca era registrado, então o painel não abria
+// offline nem instalava de verdade.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}

@@ -24,6 +24,7 @@
     "quality-check": "node scripts/quality-check.mjs",
     "dev": "vite",
     "lint": "eslint .",
+    "manifest-check": "node scripts/manifest-check.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc -b --noEmit",
     "visual-regression": "node scripts/visual-regression.mjs",

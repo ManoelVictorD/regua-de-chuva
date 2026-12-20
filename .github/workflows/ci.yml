@@ -68,6 +68,7 @@ jobs:
           npm ci --ignore-scripts
           npm run typecheck
           npm run lint
+          npm run manifest-check
           npm run build
 
       - name: Garantir que dist/ não está commitado

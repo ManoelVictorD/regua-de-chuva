@@ -20,5 +20,62 @@
       "type": "image/svg+xml",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nível da água",
+      "short_name": "Nível",
+      "description": "Ver o nível atual da água no ponto",
+      "url": "./#medidor",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Simulador de cheia",
+      "short_name": "Simulador",
+      "description": "Abrir o simulador de cheia sem hardware",
+      "url": "./#simulador",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Montagem e calibração",
+      "short_name": "Montagem",
+      "description": "Ver a montagem e a calibração do sensor",
+      "url": "./#montagem",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Painel da régua em computador"
+    },
+    {
+      "src": "screenshots/celular.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Painel da régua em celular"
+    }
   ]
 }
