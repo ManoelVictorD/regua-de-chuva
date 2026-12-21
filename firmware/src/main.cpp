@@ -6,6 +6,7 @@
 // casa, webhook local assinado e telemetria MQTT opcional por TLS.
 // Sem credencial padrão: rede só com secrets.h do dono.
 #include <Arduino.h>
+#include "esp09_guard.h"
 #include <ESPmDNS.h>
 #include <HTTPClient.h>
 #include <Preferences.h>
@@ -86,6 +87,11 @@ void AplicarSaidas(uint64_t agora_ms) {
 }
 
 String JsonStatus() {
+  // Status online retido (ESP-09): o LWT troca para offline se a
+  // conexão cair sem DISCONNECT.
+  const std::size_t n_online = regua::MontarPublish(
+      "regua-de-chuva/status", "online", pacote, sizeof(pacote), true);
+  if (n_online > 0) cliente.write(pacote, n_online);
   char corpo[256];
   regua::MontarPayloadAlerta(regua::EstadoNome(g_estado), REGUA_PONTO_NOME,
                              g_nivel_cm, -1.0f, corpo, sizeof(corpo));
@@ -101,6 +107,11 @@ void EnviarWebhook() {
   if (String(REGUA_WEBHOOK_URL).isEmpty() ||
       String(REGUA_WEBHOOK_SEGREDO).isEmpty() || !g_rede) return;
   if (!regua::IsLocalUrl(REGUA_WEBHOOK_URL)) return;  // anti-SSRF
+  // Status online retido (ESP-09): o LWT troca para offline se a
+  // conexão cair sem DISCONNECT.
+  const std::size_t n_online = regua::MontarPublish(
+      "regua-de-chuva/status", "online", pacote, sizeof(pacote), true);
+  if (n_online > 0) cliente.write(pacote, n_online);
   char corpo[256];
   if (!regua::MontarPayloadAlerta(regua::EstadoNome(g_estado),
                                   REGUA_PONTO_NOME, g_nivel_cm, -1.0f,
@@ -163,8 +174,8 @@ void EnviarMqtt() {
   if (!cliente.connect(REGUA_MQTT_HOST, 8883)) return;
   uint8_t pacote[640];
   const std::size_t n_connect = regua::MontarConnect(
-      "regua-de-chuva", REGUA_MQTT_USUARIO, REGUA_MQTT_SENHA, pacote,
-      sizeof(pacote));
+      "regua-de-chuva", REGUA_MQTT_USUARIO, REGUA_MQTT_SENHA,
+      "regua-de-chuva/status", "offline", pacote, sizeof(pacote));
   if (n_connect == 0 || cliente.write(pacote, n_connect) != n_connect) {
     cliente.stop(); return;
   }
@@ -173,12 +184,19 @@ void EnviarMqtt() {
   if (lidos < 4 || resposta[0] != 0x20 || resposta[3] != 0) {
     cliente.stop(); return;  // CONNACK recusado: não publica
   }
+  // Status online retido (ESP-09): o LWT troca para offline se a
+  // conexão cair sem DISCONNECT.
+  const std::size_t n_online = regua::MontarPublish(
+      "regua-de-chuva/status", "online", pacote, sizeof(pacote), true);
+  if (n_online > 0) cliente.write(pacote, n_online);
   char corpo[256];
   regua::MontarPayloadAlerta(regua::EstadoNome(g_estado), REGUA_PONTO_NOME,
                              g_nivel_cm, -1.0f, corpo, sizeof(corpo));
   const std::size_t n_publish = regua::MontarPublish(
       "regua-de-chuva/nivel", corpo, pacote, sizeof(pacote));
   if (n_publish > 0) cliente.write(pacote, n_publish);
+  const uint8_t desconectar[2] = {0xE0, 0x00};  // DISCONNECT gracioso
+  cliente.write(desconectar, sizeof(desconectar));
   cliente.stop();
 }
 
@@ -211,7 +229,34 @@ void NovaLeitura(uint64_t agora_ms) {
 }
 }  // namespace
 
+// ESP-09 (2026-12-21): sequencia monotonica de versao persistida em
+// NVS (anti-rollback). Downgrade detectado na partida fica registrado
+// e sinalizado; a recusa na instalacao exige OTA assinado A/B e
+// secure boot em hardware, aberto nomeado em docs/ESPECIALISTAS.md.
+// O alerta local nunca e desligado por isto: aparelho de seguranca
+// mudo e pior que aparelho em versao antiga sinalizada.
+static constexpr uint32_t kFirmwareSeqEsp09 = 1;
+static bool g_downgrade_detectado_esp09 = false;
+static void VerificarAntiRollbackEsp09() {
+  Preferences prefs_esp09;
+  prefs_esp09.begin("esp09", false);
+  const uint32_t persistida = prefs_esp09.getUInt("fw_seq", 0);
+  if (regua::DecidirVersao(kFirmwareSeqEsp09, persistida) ==
+      regua::DecisaoVersao::kDowngradeRecusado) {
+    g_downgrade_detectado_esp09 = true;
+    Serial.println("ESP-09: downgrade recusado, sequencia persistida maior");
+  } else if (kFirmwareSeqEsp09 > persistida) {
+    prefs_esp09.putUInt("fw_seq", regua::SequenciaPersistidaApos(
+                                     kFirmwareSeqEsp09, persistida));
+  }
+  prefs_esp09.end();
+  Serial.printf("ESP-09: sequencia %u, downgrade detectado: %s\n",
+                static_cast<unsigned>(kFirmwareSeqEsp09),
+                g_downgrade_detectado_esp09 ? "sim" : "nao");
+}
+
 void setup() {
+  VerificarAntiRollbackEsp09();
   Serial.begin(115200);
   pinMode(kPinTrig, OUTPUT);
   pinMode(kPinEcho, INPUT);
