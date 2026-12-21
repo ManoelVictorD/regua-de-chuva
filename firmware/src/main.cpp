@@ -87,11 +87,6 @@ void AplicarSaidas(uint64_t agora_ms) {
 }
 
 String JsonStatus() {
-  // Status online retido (ESP-09): o LWT troca para offline se a
-  // conexão cair sem DISCONNECT.
-  const std::size_t n_online = regua::MontarPublish(
-      "regua-de-chuva/status", "online", pacote, sizeof(pacote), true);
-  if (n_online > 0) cliente.write(pacote, n_online);
   char corpo[256];
   regua::MontarPayloadAlerta(regua::EstadoNome(g_estado), REGUA_PONTO_NOME,
                              g_nivel_cm, -1.0f, corpo, sizeof(corpo));
@@ -107,11 +102,6 @@ void EnviarWebhook() {
   if (String(REGUA_WEBHOOK_URL).isEmpty() ||
       String(REGUA_WEBHOOK_SEGREDO).isEmpty() || !g_rede) return;
   if (!regua::IsLocalUrl(REGUA_WEBHOOK_URL)) return;  // anti-SSRF
-  // Status online retido (ESP-09): o LWT troca para offline se a
-  // conexão cair sem DISCONNECT.
-  const std::size_t n_online = regua::MontarPublish(
-      "regua-de-chuva/status", "online", pacote, sizeof(pacote), true);
-  if (n_online > 0) cliente.write(pacote, n_online);
   char corpo[256];
   if (!regua::MontarPayloadAlerta(regua::EstadoNome(g_estado),
                                   REGUA_PONTO_NOME, g_nivel_cm, -1.0f,
