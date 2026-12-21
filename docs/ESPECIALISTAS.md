@@ -14,7 +14,7 @@ do primeiro commit. Departamento sem superfície é N/A justificado.
 | ESP-06 | Dados e BI | PASSA | cenários sintéticos declarados, contexto e preços datados com frescor executável |
 | ESP-07 | Mobile | PASSA | responsivo web, manifest e service worker provados; app de loja N/A por superfície inexistente |
 | ESP-08 | Desktop | N/A | sem app desktop empacotado |
-| ESP-09 | IoT e embarcado | PASSA | JSN-SR04T, mediana, histerese, debounce, watchdog, MQTT TLS; bancada descrita |
+| ESP-09 | IoT e embarcado | PARCIAL | JSN-SR04T, mediana, histerese, debounce, watchdog, MQTT TLS; bancada descrita |
 | ESP-10 | Cloud, DevOps e SRE | PASSA | CI com PlatformIO e Unity, Pages, uptime, custo zero |
 | ESP-11 | Segurança ofensiva | PASSA | eco perdido, URL disfarçada, JSON hostil, replay e CSV injection atacados |
 | ESP-12 | Segurança defensiva | PASSA | sem credencial padrão, fail-closed, TLS validado, canário A49 |
@@ -59,3 +59,7 @@ Abertos nomeados, sem fingir bancada que nao existe:
   liberando comando ou segredo somente apos a atestacao.
 - HIL e bancada real: aberto. Os testes desta passada sao de host
   (Unity nativo no CI); nenhum aparelho fisico foi exercitado.
+
+## Correção de rótulo em 2026-12-21 (verificação cética independente)
+
+O veredito ESP-09 sai de PASSA para PARCIAL. Aplicados e testados em host: watchdog, LWT onde há MQTT, lógica de anti-rollback (hoje só detecção e registro na partida, sem recusar a instalação) e protocolo de atestação de software (sem verificador em produção liberando comando ou segredo). Abertos de núcleo nomeados: OTA assinado A/B com verificação no aparelho, secure boot em hardware (eFuse e flash encryption em aparelho real), raiz de atestação em hardware onde aplicável (elemento seguro ou eFuse com chave não extraível) e HIL/bancada real com aparelho físico exercitado. Dono: passadas ESP-09 dos especialistas; prazo de revisão: 2026-12-28, com o que depender de aparelho físico reavaliado e registrado nessa data. Nenhum código foi alterado nesta correção, só o rótulo honesto.
