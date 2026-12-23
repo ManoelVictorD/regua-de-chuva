@@ -111,3 +111,30 @@ footer { max-width: 1180px; margin: 0 auto 2.5rem; padding: 0 1.25rem; color: va
   .controles { grid-template-columns: 1fr; }
   .topo-interno { flex-direction: column; text-align: center; }
 }
+
+/* Cores forcadas (ESP-16, 2026-12-23): estado, veredito e foco nao
+   dependem so da paleta propria; entram cores do sistema, borda,
+   padrao de linha e peso de fonte nos seletores reais da interface. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type='checkbox'], input[type='radio'], input[type='range'] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  .cartao, .numeros, .passos, .grafico { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .perigo, .erro { border: 2px solid Highlight; font-weight: bold; }
+  .atencao, .aviso { border: 2px dashed CanvasText; }
+  .selo { border: 1px solid CanvasText; }
+  .sem-leitura, .estado-carregando, .skeleton-medidor { border: 1px dashed CanvasText; }
+  .medidor { border: 1px solid CanvasText; }
+  .nivel-grande { font-weight: bold; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
