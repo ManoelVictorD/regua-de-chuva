@@ -90,3 +90,29 @@ prova, não como pendência de software.
 Base f0d0c42aa8eb5c82f9f0f9ed1ed4798d75f07dac. O alerta precisa chegar antes de a passagem fechar, e o canal do aparelho é onde a prática de IoT morde.
 
 ESP-09 PASSA em primeiro lugar: MQTT opcional só por TLS com setCACert da autoridade do dono, webhook local assinado com HMAC, carimbo e nonce, inventário completo em docs/COMUNICACAO-SEGURA-ESP09.md na ETSI EN 303 645 cláusula 5.5, e teste que lê o firmware e reprova modo inseguro. ESP-08 N/A, sem janela desktop, só simulador, web e firmware. ESP-10 PASSA, sintoma no simulador e na página local mostrando o estado, causa interna em mediana, histerese e debounce em docs/SLO.md. ESP-11 N/A, token do aparelho não é conta e não existe recuperação de acesso. ESP-12 PASSA, padrão em docs/CODIFICACAO-SEGURA.md para TypeScript e C++, com minimatch da web elevado para 11.0.31 por override. ESP-13 N/A, nível de água não identifica pessoa e não há operador. ESP-14 PASSA, MC/DC de classificar em simulator/src/a200-especialistas.test.ts com leitura nula, limiar e histerese decidindo o estado.
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Disciplina | Veredito |
+|---|---|
+| ESP-15 performance | N/A |
+| ESP-16 acessibilidade | PASSA |
+| ESP-17 código limpo | PASSA |
+| ESP-18 documentação e DX | PASSA |
+| ESP-19 release e supply chain | PASSA |
+| ESP-20 observabilidade | PASSA |
+| ESP-21 dados, ML e IA | N/A |
+
+Performance, ESP-15, N/A: a página da régua desenha nível e gráfico em SVG; busca sem imagem de conteúdo, restando baseline visual e ícones fora da página, sem srcset aplicável.
+
+Acessibilidade, ESP-16, PASSA conferida: título único descritivo do nível do córrego e da rua; calibração, faixas e exportação são controles da mesma vista, e nome do ponto configurado nunca entra no título.
+
+Código limpo, ESP-17, PASSA aplicada: registro do service worker declara o cache opcional no lugar em vez de engolir a falha; console-check já justificava cada tentativa de navegador, e o check-links ganhou a nota do arquivo ilegível.
+
+Documentação, ESP-18, PASSA aplicada: .env.example novo separa segredos ESP09 de assinatura, sem valor, de CHROME_PATH, REGUA_CAPTURAS e CI; .gitignore completado com variantes de .env e exceção do exemplo, somando ao padrão que já existia.
+
+Supply chain, ESP-19, PASSA conferida no conteúdo: dependency review em pull request, severidade high, SHA completo da action.
+
+Observabilidade, ESP-20, PASSA aplicada: critério de chamado da água subindo no SLO, classificação falhando com ação imediata e morador sem aviso juntos; leitura ruidosa dentro da histerese fica em painel.
+
+Dados e IA, ESP-21, N/A: seguro, atenção e perigo saem de limiar com histerese e debounce sobre o ultrassônico; nenhum treino, inferência, embedding ou biblioteca de modelo na busca executada.

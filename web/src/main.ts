@@ -360,5 +360,5 @@ if (window.location.hash.length > 1) {
 // public/sw.js, mas nunca era registrado, então o painel não abria
 // offline nem instalava de verdade.
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker.register("./sw.js").catch(() => { /* Registro offline opcional: a regua segue sem cache. */ });
 }

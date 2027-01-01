@@ -17,3 +17,13 @@ bem definida; detalhe interno sem sintoma vai para painel e
 registro de investigação, sem chamado por cada variação interna.
 Falha escondida por repetição automática conta como causa a
 investigar no sinal interno, mesmo com a tela ainda respondendo.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Água subindo não combina com alerta frouxo nem com silêncio. Chama-se
+uma pessoa quando a régua deixa de classificar o nível ou classifica
+perigo como seguro, quando há o que fazer de imediato (limpar o sensor,
+reverter firmware, conferir a calibração no córrego) e quando o dano
+é visível na rua, com morador sem aviso antes de alagar. Leitura
+ruidosa dentro da histerese, captura visual e bateria programada vão
+para registro e painel, sem acordar a rua inteira.
